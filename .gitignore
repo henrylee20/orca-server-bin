@@ -1,0 +1,7 @@
+/src/
+/pkg/
+*.pkg.tar.*
+*.src.tar.*
+/orca-server-linux-*.tar.gz*
+/orca-server-*-linux-*.tar.gz*
+*.log

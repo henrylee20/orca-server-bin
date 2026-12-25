@@ -1,0 +1,34 @@
+name: Build Arch package
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    timeout-minutes: 20
+    steps:
+      - name: Install build dependencies
+        run: |
+          pacman -Syu --needed --noconfirm git namcap
+          useradd --create-home builder
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and check as an unprivileged user
+        shell: bash
+        run: |
+          install -m644 PKGBUILD .SRCINFO README.md orca-server.service /home/builder/
+          cd /home/builder
+          runuser -u builder -- bash -euo pipefail <<'BUILD'
+          makepkg --printsrcinfo | diff -u .SRCINFO -
+          makepkg --cleanbuild --noconfirm
+          namcap PKGBUILD ./*.pkg.tar.zst
+          pacman -Qip ./*.pkg.tar.zst
+          BUILD

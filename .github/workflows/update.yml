@@ -1,0 +1,59 @@
+name: Check upstream release
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-release
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    timeout-minutes: 10
+    steps:
+      - name: Install tools
+        run: |
+          pacman -Syu --needed --noconfirm git jq github-cli
+          useradd --create-home builder
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check both release archives
+        shell: bash
+        run: |
+          install -o builder -m644 PKGBUILD .SRCINFO README.md orca-server.service /home/builder/
+          install -o builder -m755 update.sh /home/builder/
+          (cd /home/builder && runuser -u builder -- ./update.sh)
+          cp /home/builder/{PKGBUILD,.SRCINFO} .
+      - name: Open a version update for review
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          if git diff --quiet -- PKGBUILD .SRCINFO; then exit 0; fi
+          version=$(sed -n 's/^pkgver=//p' PKGBUILD)
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          branch="updates/orca-$version"
+          if [[ $(gh pr list --head "$branch" --state all --json number --jq length) != 0 ]]; then
+            echo "Already proposed $version"
+            exit 0
+          fi
+          gh auth setup-git
+          git switch -c "$branch"
+          git add PKGBUILD .SRCINFO
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Update Orca server to $version"
+          if ! git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          gh pr create --base main --head "$branch" --title "Update Orca server to $version" \
+            --body "Review the [release](https://github.com/stablyai/orca/releases/tag/v$version), archive checksums and build results before merging."
