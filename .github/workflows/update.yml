@@ -55,5 +55,14 @@ jobs:
           if ! git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
             git push origin "HEAD:refs/heads/$branch"
           fi
-          gh pr create --base main --head "$branch" --title "Update Orca server to $version" \
-            --body "Review the [release](https://github.com/stablyai/orca/releases/tag/v$version), archive checksums and build results before merging."
+          echo "[Review Orca $version and create a PR](https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
+          if ! result=$(gh pr create --base main --head "$branch" --title "Update Orca server to $version" \
+            --body "Review the [release](https://github.com/stablyai/orca/releases/tag/v$version), archive checksums and build results before merging." 2>&1); then
+            if [[ $result == *"not permitted to create or approve pull requests"* ]]; then
+              echo "::notice::Review the branch using the link in the run summary. Automated PRs are disabled."
+              exit 0
+            fi
+            echo "$result" >&2
+            exit 1
+          fi
+          echo "$result"
