@@ -1,6 +1,6 @@
 pkgbase = orca-server-bin
 	pkgdesc = Headless Orca coding agent server with a CLI and systemd user service
-	pkgver = 1.4.322
+	pkgver = 1.4.323
 	pkgrel = 1
 	url = https://github.com/stablyai/orca
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = orca-server-bin
 	optdepends = at-spi2-core: desktop accessibility for automation
 	optdepends = gtk3: desktop automation on X11
 	optdepends = gdk-pixbuf2: desktop screenshots for automation
-	provides = orca-server=1.4.322
+	provides = orca-server=1.4.323
 	conflicts = orca-server
 	conflicts = orca-ide
 	conflicts = stably-orca
@@ -32,9 +32,9 @@ pkgbase = orca-server-bin
 	source = README.md
 	sha256sums = 9df95fd932307afb8d03fc214d771d908a989cfc39c6089ca0e38c3a1a02a7d3
 	sha256sums = 751096d67f2f620a76dde9bfcc33fb574abe445e75f4e3a85c9d9f65c9137799
-	source_x86_64 = orca-server-1.4.322-linux-x64.tar.gz::https://github.com/stablyai/orca/releases/download/v1.4.322/orca-server-linux-x64.tar.gz
-	sha256sums_x86_64 = e7c4d8db8571d7b16382e9c9bb4c79ef839fc83189cf99311d5bd7aa49a071ee
-	source_aarch64 = orca-server-1.4.322-linux-arm64.tar.gz::https://github.com/stablyai/orca/releases/download/v1.4.322/orca-server-linux-arm64.tar.gz
-	sha256sums_aarch64 = 250682f2d22efd2d0e454f15f1cc9c43d8a182692d719c8c08a41aed422b91e4
+	source_x86_64 = orca-server-1.4.323-linux-x64.tar.gz::https://github.com/stablyai/orca/releases/download/v1.4.323/orca-server-linux-x64.tar.gz
+	sha256sums_x86_64 = ad32d7b57e9004c9cf1b7be5bdee18b1103ca2bc397a367e4735786ea8a17e9f
+	source_aarch64 = orca-server-1.4.323-linux-arm64.tar.gz::https://github.com/stablyai/orca/releases/download/v1.4.323/orca-server-linux-arm64.tar.gz
+	sha256sums_aarch64 = 4e90f1dcd88d111bd200f5fd83cd7dc5e239eb976b67750ef604988c0d647e71
 
 pkgname = orca-server-bin
