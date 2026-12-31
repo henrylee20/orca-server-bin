@@ -1,6 +1,6 @@
 # Maintainer: Henry Lee <9251359+henrylee20@users.noreply.github.com>
 pkgname=orca-server-bin
-pkgver=1.4.322
+pkgver=1.4.329
 pkgrel=1
 pkgdesc='Headless Orca coding agent server with a CLI and systemd user service'
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ source_x86_64=("orca-server-$pkgver-linux-x64.tar.gz::$_base/orca-server-linux-x
 source_aarch64=("orca-server-$pkgver-linux-arm64.tar.gz::$_base/orca-server-linux-arm64.tar.gz")
 sha256sums=('9df95fd932307afb8d03fc214d771d908a989cfc39c6089ca0e38c3a1a02a7d3'
             '751096d67f2f620a76dde9bfcc33fb574abe445e75f4e3a85c9d9f65c9137799')
-sha256sums_x86_64=('e7c4d8db8571d7b16382e9c9bb4c79ef839fc83189cf99311d5bd7aa49a071ee')
-sha256sums_aarch64=('250682f2d22efd2d0e454f15f1cc9c43d8a182692d719c8c08a41aed422b91e4')
+sha256sums_x86_64=('89c52084f26cd86fb73d9b83814c097b2831b7fbbf7f77461690c52ff1f2f9b9')
+sha256sums_aarch64=('dc1b5f2b71019f106ab02c471a9aca4e527b24a78bb16de4c975fcaf8ca77036')
 
 case "$CARCH" in
     x86_64) _cpu=x64 ;;
